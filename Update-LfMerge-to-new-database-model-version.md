@@ -19,8 +19,16 @@ This document outlines the necessary steps to update the source code to a new Fi
     - add a new configuration `Debug<modelversion>` by copying existing configuration and editing it. This makes it
       developing and debugging for that model version easier.
     - change the default `DatabaseVersion` property at the top of the file to the new model number
-    - migrate the test data by runnning:
+    - migrate the `testlangproj` test data by runnning:
 
         `mono --debug LfMergeAuxTool.exe -m -c -p /full/path/data/testlangproj/testlangproj.fwdata`
 
+    - migrate the `testlangproj-modified` test data by copying the `.hg` directory from `testlangproj` and then
+      migrating the fwdata file:
+
+        `cp -a data/testlangproj/.hg data/testlangproj-modified/`
+
         `mono --debug LfMergeAuxTool.exe -m -c -p /full/path/data/testlangproj-modified/testlangproj.fwdata`
+
+NOTE: The `testlangproj` and `testlangproj-modified` hg repos need to have the same commits with
+`testlangproj-modified` having just one additional commit.
